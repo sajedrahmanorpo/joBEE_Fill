@@ -1,0 +1,727 @@
+/* joBEE Fill — two colours only: muted deep forest green + soft ivory,
+   palette B picked by Sajed from previews.
+   Primary #1f4d3a + deep shade #173b2c + ivory #f7f3ea.
+   Everything else is a tint/shade of that forest green. No gradients,
+   no emoji icons. Header illustration blends into the deep forest
+   (low-opacity ivory lines). Primary forest carries pill bars and
+   buttons (ivory text); deep forest carries the header band, body
+   text and labels. */
+:root {
+  --green: #1f4d3a;
+  --green-strong: #173b2c;
+  --green-deep: #173b2c;
+  --green-soft: rgba(31, 77, 58, 0.12);
+  --ivory: #f7f3ea;
+  --ivory-card: #fffaf1;
+  --line: rgba(23, 59, 44, 0.28);
+  --line-soft: rgba(23, 59, 44, 0.16);
+  --muted: rgba(23, 59, 44, 0.78);
+  --radius: 12px;
+  --shadow: 0 10px 28px rgba(23, 59, 44, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--green-deep);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: 0; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--green-strong);
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 140ms ease, color 140ms ease,
+    transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+button:active:not(:disabled) { transform: scale(0.99); }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(31, 77, 58, 0.55);
+  outline-offset: 2px;
+}
+button:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+.btn-primary {
+  background: var(--green);
+  color: var(--ivory);
+  font-weight: 700;
+  width: 100%;
+  padding: 15px 16px;
+  font-size: 16px;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-deep);
+}
+
+.btn-secondary {
+  background: var(--ivory-card);
+  color: var(--green-deep);
+  font-weight: 600;
+  width: 100%;
+}
+.btn-secondary:hover:not(:disabled) { background: var(--ivory); border-color: var(--green-deep); }
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--green-deep);
+  font-weight: 600;
+  padding: 9px 14px;
+}
+.btn-quiet:hover:not(:disabled) { border-color: var(--green-strong); background: var(--ivory-card); }
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--green-strong);
+  color: var(--green-deep);
+  font-weight: 700;
+  padding: 9px 14px;
+}
+.btn-danger:hover:not(:disabled) { background: var(--green); color: var(--ivory); }
+
+.icon { width: 20px; height: 20px; flex: none; }
+.icon path, .icon circle, .icon rect, .icon polyline, .icon line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-sm { width: 16px; height: 16px; }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--ivory-card);
+  color: var(--green-deep);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+input:hover, select:hover, textarea:hover { border-color: var(--green-strong); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green-strong);
+  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.20);
+  outline: none;
+}
+textarea { min-height: 72px; resize: vertical; }
+
+label.field { display: block; }
+label.field > span {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+label.field > span .bn { font-weight: 500; color: var(--muted); }
+
+.card {
+  background: var(--ivory-card);
+  border: 1.5px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mt-6 { margin-top: 6px; }
+.mt-18 { margin-top: 18px; }
+
+/* ---------- result panel + success check ---------- */
+.result {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--ivory-card);
+  font-size: 14px;
+  display: none;
+}
+.result.show {
+  display: block;
+  animation: rise 260ms ease both;
+}
+.result strong { color: var(--green-deep); }
+.result ul { margin: 6px 0 0; padding-left: 18px; }
+.result .success-row { display: flex; align-items: center; gap: 10px; }
+.check-draw { width: 30px; height: 30px; flex: none; }
+.check-draw circle {
+  fill: none; stroke: var(--green-strong); stroke-width: 2;
+  stroke-dasharray: 88; stroke-dashoffset: 88;
+  animation: draw 520ms ease forwards;
+}
+.check-draw polyline {
+  fill: none; stroke: var(--green-strong); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24;
+  animation: draw 340ms ease 320ms forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---------- bee-form logo mark (concept A, Sajed's pick) ----------
+   The bee's body is the application form: photo box, filled lines,
+   big tick, wings, antennae, small sting. Same mark as the toolbar
+   icon and assets/logo.svg. */
+.logo-mark { display: block; }
+.logo-mark .logo-tile { fill: var(--green); }
+.logo-mark .logo-wing {
+  fill: var(--ivory); fill-opacity: 0.42;
+  stroke: var(--ivory); stroke-width: 2;
+}
+.logo-mark .logo-antenna {
+  fill: none; stroke: var(--ivory); stroke-width: 2.6; stroke-linecap: round;
+}
+.logo-mark .logo-dot { fill: var(--ivory); }
+.logo-mark .logo-body { fill: var(--ivory); }
+.logo-mark .logo-detail { fill: var(--green-deep); }
+.logo-mark .logo-photo-head { fill: var(--ivory); }
+.logo-mark .logo-photo-shoulders {
+  fill: none; stroke: var(--ivory); stroke-width: 1.1; stroke-linecap: round;
+}
+.logo-mark .logo-tick {
+  fill: none; stroke: var(--green-deep); stroke-width: 3.4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- forest header band, professional blended artwork ----------
+   One composition, aligned on a grid: soft arch backdrop, a single
+   application-form card overlapping a minimal columned building,
+   one approved seal, and a faint honeycomb signature at the edge.
+   Translucent ivory fills give depth; the art stays in the right
+   zone and fades toward the text so title/ring/chips stay clean. */
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-deep);
+  color: var(--ivory);
+  border-radius: 18px;
+  padding: 18px;
+}
+.band .band-art {
+  position: absolute;
+  right: -6px;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 172px;
+  height: auto;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 100%);
+}
+.band-art .art-line {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-opacity: 0.38;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.band-art .art-strong { stroke-opacity: 0.6; }
+.band-art .art-hex path {
+  fill: var(--ivory);
+  fill-opacity: 0.05;
+  stroke: var(--ivory);
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.band-art .art-arch {
+  fill: var(--ivory);
+  fill-opacity: 0.07;
+  stroke: var(--ivory);
+  stroke-opacity: 0.2;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.band-art .art-arch-inner {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-opacity: 0.14;
+  stroke-width: 2;
+}
+.band-art .art-roof {
+  fill: var(--ivory);
+  fill-opacity: 0.1;
+  stroke: var(--ivory);
+  stroke-opacity: 0.38;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.band-art .art-sheet {
+  fill: var(--ivory);
+  fill-opacity: 0.14;
+  stroke: var(--ivory);
+  stroke-opacity: 0.5;
+  stroke-width: 2.4;
+}
+.band-art .art-photo {
+  fill: var(--ivory);
+  fill-opacity: 0.08;
+  stroke: var(--ivory);
+  stroke-opacity: 0.38;
+  stroke-width: 2.2;
+}
+.band-art .art-check-ring {
+  fill: var(--ivory);
+  fill-opacity: 0.16;
+  stroke: var(--ivory);
+  stroke-opacity: 0.45;
+  stroke-width: 2.2;
+}
+.band-art .art-check {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-opacity: 0.7;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.band-art .art-seal-outer {
+  fill: var(--green-deep);
+  fill-opacity: 0.55;
+  stroke: var(--ivory);
+  stroke-opacity: 0.65;
+  stroke-width: 2.4;
+}
+.band-art .art-seal-inner {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+}
+.band-art .art-seal-check { stroke-opacity: 0.85; }
+.band-art .art-ground {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-opacity: 0.28;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.band-inner { position: relative; }
+/* demo band is wide: let the illustration breathe a little bigger */
+.demo .band .band-art { width: 142px; right: 14px; }
+
+/* ---------- completeness ring + chips ---------- */
+.ring-wrap { position: relative; width: 76px; height: 76px; flex: none; }
+.ring-wrap svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(247, 243, 234, 0.45); stroke-width: 7; }
+.ring-value {
+  fill: none; stroke: var(--ivory); stroke-width: 7; stroke-linecap: round;
+  transition: stroke-dashoffset 700ms ease;
+}
+.ring-centre {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  line-height: 1.15; text-align: center;
+}
+.ring-centre strong { font-size: 16px; }
+.ring-centre span { font-size: 10.5px; font-weight: 600; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--ivory-card);
+  font-size: 12.5px; font-weight: 600; color: var(--green-deep);
+}
+.chip .icon { width: 14px; height: 14px; }
+.chip.done { background: var(--green); border-color: var(--green-strong); color: var(--ivory); }
+
+/* ---------- security status ---------- */
+.security-line {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  font-size: 13.5px;
+}
+.security-line .grow { flex: 1; min-width: 0; }
+.security-line strong { color: var(--green-deep); }
+.security-line .btn-quiet { flex: none; padding: 7px 12px; font-size: 13.5px; }
+
+/* ---------- confirm panel ---------- */
+.confirm {
+  border: 1.5px solid var(--green-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--ivory-card);
+  animation: rise 240ms ease both;
+}
+.confirm .domain {
+  display: block;
+  margin: 8px 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font-weight: 700;
+  font-size: 15px;
+  word-break: break-all;
+}
+.confirm .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.confirm .confirm-actions button { width: 100%; padding: 11px 12px; }
+
+/* ---------- lock / unlock ---------- */
+.lock-card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--ivory-card);
+  padding: 20px;
+  text-align: center;
+  animation: rise 260ms ease both;
+}
+.lock-badge {
+  width: 56px; height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ivory);
+  display: flex; align-items: center; justify-content: center;
+}
+.lock-badge .icon { width: 26px; height: 26px; }
+.lock-card h2 { font-size: 18px; color: var(--green-deep); margin-bottom: 6px; }
+.lock-card .pass-row { display: grid; gap: 10px; margin-top: 16px; text-align: left; }
+.shake { animation: shake 320ms ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  55% { transform: translateX(5px); }
+  80% { transform: translateX(-2px); }
+}
+.error-line { color: var(--green-deep); font-weight: 600; font-size: 13.5px; min-height: 20px; }
+
+/* ---------- progress bars (options sections) ---------- */
+.bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  overflow: hidden;
+}
+.bar > span {
+  display: block; height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transform-origin: left center;
+  transition: transform 500ms ease;
+}
+
+/* ---------- masked sensitive field ---------- */
+.masked-wrap { position: relative; }
+.masked-wrap input { padding-right: 46px; }
+.eye-btn {
+  position: absolute; right: 5px; top: 4px;
+  width: 36px; height: 36px;
+  padding: 0; border: 0; border-radius: 9px;
+  background: transparent; color: var(--green-deep);
+}
+.eye-btn:hover:not(:disabled) { background: var(--green-soft); }
+.eye-btn .icon { width: 19px; height: 19px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%; bottom: 92px;
+  transform: translate(-50%, 14px);
+  background: var(--green-deep);
+  color: var(--ivory);
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+  z-index: 40;
+  max-width: min(92vw, 520px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- popup page ---------- */
+body.popup { width: 372px; padding: 14px; }
+.popup .band { padding: 16px; margin-bottom: 14px; }
+.popup .band .band-art {
+  width: 142px; right: -12px; top: 6px; transform: none; opacity: 0.95;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 40%, #000 100%);
+}
+.popup .band-top { display: flex; align-items: center; gap: 14px; }
+.popup .band-top .logo-mark { width: 44px; height: 44px; flex: none; }
+.popup .band h1 { font-size: 21px; line-height: 1.2; color: var(--ivory); }
+.popup .band .tagline { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.popup .band-bottom {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1.5px solid rgba(247, 243, 234, 0.45);
+}
+.popup .band-bottom .grow { flex: 1; min-width: 0; }
+.popup .band-bottom .profile-note { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.popup .chip {
+  background: rgba(247, 243, 234, 0.20);
+  border-color: rgba(247, 243, 234, 0.55);
+  color: var(--ivory);
+}
+.popup .chip.done { background: var(--ivory); border-color: var(--ivory); color: var(--green-deep); }
+.popup .stack { display: grid; gap: 10px; }
+.popup .stack button { font-size: 15px; }
+.popup .stack .btn-primary { font-size: 16px; }
+.popup .btn-text { text-align: left; line-height: 1.3; }
+.popup .btn-bn { display: block; font-size: 13.5px; font-weight: 600; opacity: 0.85; }
+.popup .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.popup .row .btn-quiet { width: 100%; }
+.popup #result, .popup #confirmPanel { margin-top: 14px; }
+.popup .security-line { margin-top: 14px; }
+.popup .lock-card { margin-bottom: 14px; }
+.popup .foot { margin-top: 14px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+/* ---------- application-form layout (options + demo) ----------
+   Structure mirrors the familiar alljobs application form: white page
+   card, full-width pill section bars, right-aligned bold label with a
+   wide input beside it, present/permanent address side by side.
+   Colours stay muted deep forest + ivory only. */
+.form-card {
+  background: var(--ivory-card);
+  border: 1.5px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  scroll-margin-top: 92px;
+}
+.pill-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--green);
+  color: var(--ivory);
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 999px;
+  padding: 8px 18px;
+  margin: 0 0 16px;
+}
+.pill-bar .pill-count {
+  margin-left: auto; flex: none;
+  font-size: 12.5px; font-weight: 700;
+  background: rgba(247, 243, 234, 0.18);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.pill-bar .pill-count.done { background: var(--ivory); color: var(--green-deep); }
+.form-note { color: var(--muted); font-size: 13.5px; margin: -6px 2px 16px; }
+.form-section { margin-top: 26px; scroll-margin-top: 92px; }
+.form-section:first-of-type { margin-top: 0; }
+
+.frow {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.frow-label {
+  text-align: right;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--green-deep);
+  line-height: 1.35;
+}
+.frow-input { min-width: 0; }
+.frow-input input, .frow-input select, .frow-input textarea {
+  min-height: 44px;
+  border: 1.5px solid rgba(23, 59, 44, 0.42);
+  border-radius: 7px;
+  background: #fffdf8;
+  padding: 10px 12px;
+}
+.frow-input textarea { min-height: 64px; }
+.frow-input input:disabled, .frow-input select:disabled {
+  background: var(--green-soft);
+  color: var(--muted);
+}
+
+.address-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.address-column { min-width: 0; }
+.address-top {
+  min-height: 30px;
+  display: flex; align-items: center; justify-content: flex-end;
+  margin-bottom: 6px;
+}
+.same-check {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 14px; color: var(--green-deep);
+  cursor: pointer;
+}
+.same-check input { width: 18px; height: 18px; accent-color: var(--green-strong); }
+.address-column .frow { grid-template-columns: 34% 1fr; gap: 10px; }
+.address-column .frow-label { font-size: 13.5px; }
+.address-column .pill-bar { font-size: 14px; padding: 8px 14px; }
+
+.edu-level { padding-top: 14px; margin-top: 14px; border-top: 1.5px solid var(--line-soft); }
+.edu-level:first-of-type { padding-top: 0; margin-top: 0; border-top: 0; }
+.edu-level h3 { font-size: 16px; color: var(--green-deep); margin-bottom: 12px; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+.edu-grid .frow { grid-template-columns: 42% 1fr; gap: 10px; }
+.edu-grid .frow-label { font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .address-columns, .edu-grid { grid-template-columns: 1fr; }
+  .frow, .address-column .frow, .edu-grid .frow { grid-template-columns: 1fr; gap: 5px; }
+  .frow-label { text-align: left; }
+  .address-top { justify-content: flex-start; }
+  .form-card { padding: 16px; }
+}
+
+/* ---------- options page ---------- */
+body.options { padding: 0 18px 118px; }
+.options .wrap { max-width: 920px; margin: 0 auto; }
+.options .topnav {
+  position: sticky; top: 0; z-index: 30;
+  margin: 0 -18px 22px;
+  padding: 12px 18px;
+  background: rgba(247, 243, 234, 0.94);
+  border-bottom: 1.5px solid var(--line-soft);
+  backdrop-filter: blur(6px);
+}
+.options .topnav-inner {
+  max-width: 920px; margin: 0 auto;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.options .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.options .brand .logo-mark { width: 36px; height: 36px; flex: none; }
+.options .brand strong { color: var(--green-deep); font-size: 17px; }
+.options nav.sections { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.options nav.sections a {
+  color: var(--green-deep); text-decoration: none;
+  font-size: 13px; font-weight: 600;
+  padding: 6px 8px; border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.options nav.sections a:hover { background: var(--ivory-card); border-color: var(--line); }
+.options .overall { flex: none; min-width: 122px; }
+.options .overall .overall-line {
+  display: flex; justify-content: space-between;
+  font-size: 12.5px; font-weight: 700; color: var(--green-deep);
+  margin-bottom: 5px;
+}
+.options .options-band { margin-bottom: 16px; }
+.options .options-band .band-top { display: flex; align-items: center; gap: 14px; }
+.options .options-band .band-top .logo-mark { width: 48px; height: 48px; flex: none; }
+.options .options-band h1 { font-size: 25px; line-height: 1.2; color: var(--ivory); }
+.options .options-band .tagline { font-size: 13.5px; font-weight: 600; margin-top: 3px; max-width: 620px; }
+.options .options-band .band-art { width: 138px; right: 16px; }
+.options .privacy-note { color: var(--muted); font-size: 13.5px; margin: 0 2px 16px; }
+.options .privacy-note strong { color: var(--green-deep); }
+.options .plain-card > .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+.options .section-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.options .section-actions .btn-primary { width: auto; flex: 1 1 260px; }
+.options .section-actions .btn-secondary { width: auto; }
+.options .security-grid { display: grid; gap: 14px; }
+.options .security-note {
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  padding: 13px 15px;
+  font-size: 14px;
+}
+.options .security-note strong { color: var(--green-deep); }
+.options .pass-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.options .toolbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: rgba(247, 243, 234, 0.97);
+  border-top: 1.5px solid var(--line-soft);
+  padding: 12px 18px;
+  backdrop-filter: blur(6px);
+}
+.options .toolbar-inner {
+  max-width: 920px; margin: 0 auto;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.options .toolbar-progress { flex: none; min-width: 130px; }
+.options .toolbar-progress #toolbarCount {
+  display: block; font-size: 12.5px; font-weight: 700; color: var(--green-deep);
+  margin-bottom: 5px;
+}
+.options .toolbar .btn-primary { width: auto; flex: 1 1 240px; }
+.options #status { font-size: 14px; color: var(--muted); flex: 1 1 200px; }
+.options #status strong { color: var(--green-deep); }
+.options .lock-card { max-width: 460px; margin: 34px auto; }
+@media (max-width: 680px) {
+  .options .pass-fields { grid-template-columns: 1fr; }
+  .options .overall { min-width: 120px; }
+  .options nav.sections { display: none; }
+  .options .options-band .band-art { width: 118px; opacity: 0.55; }
+}
+
+/* ---------- demo page ---------- */
+body.demo { padding: 28px 18px 48px; }
+.demo .wrap { max-width: 920px; margin: 0 auto; }
+.demo .band { margin-bottom: 18px; }
+.demo .band-top { display: flex; align-items: center; gap: 14px; }
+.demo .band-top .logo-mark { width: 48px; height: 48px; flex: none; }
+.demo .band h1 { font-size: 25px; line-height: 1.2; color: var(--ivory); }
+.demo .band .tagline { font-size: 13.5px; font-weight: 600; margin-top: 3px; max-width: 640px; }
+.demo .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.demo .controls .btn-primary { width: auto; flex: 1 1 240px; }
+.demo .controls .btn-secondary, .demo .controls .btn-quiet { width: auto; }
+.demo #result { margin-bottom: 18px; }
+.demo .post-row {
+  display: grid; grid-template-columns: 30% 1fr; gap: 14px;
+  align-items: center; margin-bottom: 18px;
+}
+.demo .post-row .frow-label { text-align: right; }
+.demo .post-name { font-weight: 700; color: var(--green-deep); }
+.demo table.form { width: 100%; border-collapse: collapse; background: var(--ivory-card); }
+.demo table.form th, .demo table.form td {
+  border: 1.5px solid var(--line-soft);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14.5px;
+}
+.demo table.form th { background: var(--ivory); color: var(--green-deep); font-weight: 700; }
+.demo table.form td.label { width: 240px; font-weight: 600; background: var(--ivory); }
+.demo table.form input, .demo table.form select { padding: 8px 10px; min-height: 40px; }
+.demo .edu-wrap { overflow-x: auto; }
+.demo .edu-wrap table { min-width: 820px; }
+.demo .note { margin-top: 18px; }
+@media (max-width: 760px) {
+  .demo .post-row { grid-template-columns: 1fr; gap: 5px; }
+  .demo .post-row .frow-label { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .check-draw circle, .check-draw polyline { stroke-dashoffset: 0; }
+}

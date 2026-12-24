@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>joBEE Fill — Profile</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <div class="topnav">
+    <div class="topnav-inner">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect class="logo-tile" x="1" y="1" width="62" height="62" rx="14"></rect>
+        <ellipse class="logo-wing" cx="17" cy="27" rx="11" ry="6" transform="rotate(-28 17 27)"></ellipse>
+        <ellipse class="logo-wing" cx="47" cy="27" rx="11" ry="6" transform="rotate(28 47 27)"></ellipse>
+        <path class="logo-antenna" d="M27 16 22.5 8M37 16l4.5-8"></path>
+        <circle class="logo-dot" cx="21.8" cy="6.5" r="2.9"></circle>
+        <circle class="logo-dot" cx="42.2" cy="6.5" r="2.9"></circle>
+        <path class="logo-body" d="M28 51h8l-4 8z"></path>
+        <rect class="logo-body" x="21" y="14" width="22" height="38" rx="8"></rect>
+        <rect class="logo-detail" x="25" y="19" width="7" height="7" rx="1.6"></rect>
+        <circle class="logo-photo-head" cx="28.5" cy="21.7" r="1.45"></circle>
+        <path class="logo-photo-shoulders" d="M26.2 25.2c.7-1.5 3.9-1.5 4.6 0"></path>
+        <rect class="logo-detail" x="34.5" y="20" width="6" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="34.5" y="24.3" width="4.8" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="25" y="30" width="14" height="2.4" rx="1.2"></rect>
+        <rect class="logo-detail" x="25" y="35" width="14" height="2.4" rx="1.2"></rect>
+        <path class="logo-tick" d="m26 43.5 4 4 8-9"></path>
+      </svg>
+        <strong>joBEE Fill</strong>
+      </div>
+      <nav class="sections" aria-label="Profile sections">
+        <a href="#sec-personal">Basic Information</a>
+        <a href="#sec-address">Address</a>
+        <a href="#sec-education">Education</a>
+        <a href="#sec-other">Other</a>
+        <a href="#security">Security</a>
+        <a href="#backup">Backup</a>
+      </nav>
+      <div class="overall" id="overallBox">
+        <div class="overall-line"><span>Profile</span><span id="overallCount">–</span></div>
+        <div class="bar"><span id="overallBar"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="band options-band">
+      <svg class="band-art" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+      <!-- joBEE honeycomb signature, faint at the far edge -->
+      <g class="art-hex">
+        <path d="M214 18l10 6v12l-10 6-10-6V24z"></path>
+        <path d="M232 30l8 5v10l-8 5-8-5V35z"></path>
+        <path d="M214 44l10 6v12l-10 6-10-6V50z"></path>
+      </g>
+      <!-- arch backdrop: govt building abstraction -->
+      <path class="art-arch" d="M104 168V82a56 56 0 0 1 112 0v86z"></path>
+      <path class="art-arch-inner" d="M116 168V84a44 44 0 0 1 88 0v84"></path>
+      <!-- minimal columned building front, right of the form -->
+      <g class="art-building">
+        <path class="art-roof" d="M150 66l34-16 34 16z"></path>
+        <path class="art-line" d="M156 74h56"></path>
+        <path class="art-line" d="M162 82v44M178 82v44M194 82v44M210 82v44"></path>
+        <path class="art-line" d="M154 134h60M148 144h72"></path>
+      </g>
+      <!-- one clean application-form card, front -->
+      <g class="art-form">
+        <rect class="art-sheet" x="64" y="40" width="92" height="120" rx="12"></rect>
+        <path class="art-line art-strong" d="M78 58h34"></path>
+        <path class="art-line" d="M78 68h24"></path>
+        <rect class="art-photo" x="120" y="52" width="22" height="28" rx="4"></rect>
+        <circle class="art-line" cx="131" cy="63" r="4.4"></circle>
+        <path class="art-line" d="M124 77c2.2-4 11.8-4 14 0"></path>
+        <circle class="art-check-ring" cx="82" cy="98" r="6"></circle>
+        <path class="art-check" d="M79.2 98.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 98h45"></path>
+        <circle class="art-check-ring" cx="82" cy="116" r="6"></circle>
+        <path class="art-check" d="M79.2 116.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 116h45"></path>
+        <circle class="art-check-ring" cx="82" cy="134" r="6"></circle>
+        <path class="art-check" d="M79.2 134.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 134h34"></path>
+      </g>
+      <!-- approved seal: the single accent -->
+      <g class="art-seal">
+        <circle class="art-seal-outer" cx="154" cy="148" r="19"></circle>
+        <circle class="art-seal-inner" cx="154" cy="148" r="13.5"></circle>
+        <path class="art-check art-seal-check" d="M147.5 148.5l4.6 4.6 8.4-9.4"></path>
+      </g>
+      <!-- ground steps -->
+      <path class="art-ground" d="M52 168h176"></path>
+    </svg>
+      <div class="band-inner band-top">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect class="logo-tile" x="1" y="1" width="62" height="62" rx="14"></rect>
+        <ellipse class="logo-wing" cx="17" cy="27" rx="11" ry="6" transform="rotate(-28 17 27)"></ellipse>
+        <ellipse class="logo-wing" cx="47" cy="27" rx="11" ry="6" transform="rotate(28 47 27)"></ellipse>
+        <path class="logo-antenna" d="M27 16 22.5 8M37 16l4.5-8"></path>
+        <circle class="logo-dot" cx="21.8" cy="6.5" r="2.9"></circle>
+        <circle class="logo-dot" cx="42.2" cy="6.5" r="2.9"></circle>
+        <path class="logo-body" d="M28 51h8l-4 8z"></path>
+        <rect class="logo-body" x="21" y="14" width="22" height="38" rx="8"></rect>
+        <rect class="logo-detail" x="25" y="19" width="7" height="7" rx="1.6"></rect>
+        <circle class="logo-photo-head" cx="28.5" cy="21.7" r="1.45"></circle>
+        <path class="logo-photo-shoulders" d="M26.2 25.2c.7-1.5 3.9-1.5 4.6 0"></path>
+        <rect class="logo-detail" x="34.5" y="20" width="6" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="34.5" y="24.3" width="4.8" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="25" y="30" width="14" height="2.4" rx="1.2"></rect>
+        <rect class="logo-detail" x="25" y="35" width="14" height="2.4" rx="1.2"></rect>
+        <path class="logo-tick" d="m26 43.5 4 4 8-9"></path>
+      </svg>
+        <div>
+          <h1>joBEE Fill · তোমার প্রোফাইল</h1>
+          <p class="tagline">সরকারি চাকরির ফর্ম এক ক্লিকে · Govt job forms, filled in one click.
+            একবার তথ্য দাও, প্রতিটা আবেদন ফর্মে এক ক্লিকে বসবে।</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="lock-card" id="lockCard" hidden>
+      <div class="lock-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+          <circle cx="12" cy="15.5" r="1.4"></circle>
+        </svg>
+      </div>
+      <h2>Profile locked · প্রোফাইল লক করা</h2>
+      <p class="muted small">তোমার তথ্য passphrase দিয়ে encrypted আছে। দেখতে বা বদলাতে হলে আগে unlock করো।
+        Passphrase ভুলে গেলে তথ্য আর ফেরত পাওয়া যাবে না।</p>
+      <div class="pass-row">
+        <input id="unlockPass" type="password" autocomplete="current-password"
+          placeholder="Passphrase · তোমার পাসওয়ার্ড" aria-label="Passphrase">
+        <p class="error-line" id="unlockError" role="alert"></p>
+        <button id="unlockBtn" class="btn-primary" type="button">Unlock · আনলক করো</button>
+      </div>
+    </section>
+
+    <div id="mainArea">
+      <p class="privacy-note"><strong>Privacy · গোপনীয়তা:</strong> সব তথ্য শুধু এই ব্রাউজারেই সেভ থাকে,
+        কোথাও পাঠানো হয় না। যেটা দিতে চাও না খালি রাখো। আরও নিরাপত্তা চাইলে নিচে
+        <strong>Security</strong> অংশে passphrase lock চালু করো।</p>
+
+      <form id="profileForm" class="form-card" autocomplete="off"></form>
+
+      <section class="form-card plain-card" id="security">
+        <div class="pill-bar"><span>Security · নিরাপত্তা</span><span class="pill-count" id="securityBadge">–</span></div>
+        <p class="sub">Passphrase lock চালু করলে profile-এর তথ্য AES-GCM encryption-এ সেভ থাকবে।
+          Browser বন্ধ করলে বা ৩০ মিনিট ব্যবহার না করলে নিজে lock হয়ে যাবে।</p>
+        <div class="security-grid">
+          <div class="security-note" id="securityStatus"></div>
+          <div id="enableLockBox">
+            <div class="pass-fields">
+              <label class="field"><span>New passphrase · নতুন পাসওয়ার্ড</span>
+                <input id="newPass" type="password" autocomplete="new-password"
+                  placeholder="কমপক্ষে ৬ অক্ষর, মনে রাখার মতো">
+              </label>
+              <label class="field"><span>আবার লিখো · Repeat passphrase</span>
+                <input id="newPass2" type="password" autocomplete="new-password"
+                  placeholder="একই passphrase আবার">
+              </label>
+            </div>
+            <div class="section-actions">
+              <button id="enableLockBtn" class="btn-primary" type="button">
+                Secure with passphrase · পাসওয়ার্ড দিয়ে সুরক্ষিত করো
+              </button>
+              <button id="exportBeforeLockBtn" class="btn-quiet" type="button">
+                আগে backup Export করো
+              </button>
+            </div>
+            <p class="muted small mt-6"><strong>সাবধান:</strong> passphrase ভুলে গেলে profile-এর তথ্য
+              আর কোনোভাবেই ফেরত পাওয়া যাবে না — আমরাও পারব না, কারণ passphrase কোথাও সেভ থাকে না।
+              চালু করার আগে Export করে backup রেখে দাও।</p>
+          </div>
+          <div id="manageLockBox" hidden>
+            <div class="section-actions">
+              <button id="lockNowBtn" class="btn-secondary" type="button">Lock now · এখনই লক করো</button>
+            </div>
+            <div class="pass-fields mt-18">
+              <label class="field"><span>Current passphrase · এখনকার পাসওয়ার্ড</span>
+                <input id="currentPass" type="password" autocomplete="current-password"
+                  placeholder="এখনকার passphrase">
+              </label>
+              <label class="field"><span>New passphrase · নতুন পাসওয়ার্ড</span>
+                <input id="changePass" type="password" autocomplete="new-password"
+                  placeholder="শুধু বদলাতে চাইলে">
+              </label>
+            </div>
+            <div class="section-actions">
+              <button id="changePassBtn" class="btn-quiet" type="button">Passphrase বদলাও</button>
+              <button id="disableLockBtn" class="btn-danger" type="button">
+                Lock বন্ধ করো · Turn off passphrase lock
+              </button>
+            </div>
+            <p class="muted small mt-6">Lock বন্ধ করতে এখনকার passphrase লাগবে। বন্ধ করলে তথ্য আবার
+              সাধারণভাবে (encryption ছাড়া) এই ব্রাউজারেই সেভ থাকবে।</p>
+          </div>
+          <p class="error-line" id="securityError" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="form-card plain-card" id="backup">
+        <div class="pill-bar"><span>Backup · ব্যাকআপ</span></div>
+        <p class="sub">Profile file হিসেবে নামিয়ে রাখো, অন্য কম্পিউটারে import করো।
+          Passphrase lock চালু থাকলে backup-ও encrypted হবে, একই passphrase দিয়ে খুলবে।</p>
+        <div class="section-actions">
+          <button id="exportBtn" class="btn-quiet" type="button">Export profile</button>
+          <button id="importBtn" class="btn-quiet" type="button">Import profile</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="demoBtn" class="btn-quiet" type="button">Demo form দিয়ে টেস্ট করো</button>
+          <button id="clearBtn" class="btn-danger" type="button">সব তথ্য মুছে ফেলো · Clear all data</button>
+        </div>
+        <div id="importPassBox" hidden>
+          <div class="pass-fields mt-18">
+            <label class="field"><span>Backup-এর passphrase · Backup passphrase</span>
+              <input id="importPass" type="password" autocomplete="current-password"
+                placeholder="Encrypted backup খুলতে passphrase দাও">
+            </label>
+          </div>
+          <div class="section-actions">
+            <button id="importPassBtn" class="btn-primary" type="button">Backup খুলে Import করো</button>
+            <button id="importPassCancel" class="btn-quiet" type="button">বাতিল · Cancel</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-progress">
+        <span id="toolbarCount">–</span>
+        <div class="bar"><span id="toolbarBar"></span></div>
+      </div>
+      <button id="saveBtn" class="btn-primary" type="button">Save profile · প্রোফাইল সেভ করো</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="schema.js"></script>
+  <script src="vault.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

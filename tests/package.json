@@ -1,0 +1,13 @@
+{
+  "name": "jobee-fill-tests",
+  "version": "1.0.0",
+  "description": "jsdom tests for joBEE Fill",
+  "main": "run-tests.js",
+  "scripts": {
+    "test": "node run-tests.js"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "private": true
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <title>joBEE Fill</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="band">
+    <svg class="band-art" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+      <!-- joBEE honeycomb signature, faint at the far edge -->
+      <g class="art-hex">
+        <path d="M214 18l10 6v12l-10 6-10-6V24z"></path>
+        <path d="M232 30l8 5v10l-8 5-8-5V35z"></path>
+        <path d="M214 44l10 6v12l-10 6-10-6V50z"></path>
+      </g>
+      <!-- arch backdrop: govt building abstraction -->
+      <path class="art-arch" d="M104 168V82a56 56 0 0 1 112 0v86z"></path>
+      <path class="art-arch-inner" d="M116 168V84a44 44 0 0 1 88 0v84"></path>
+      <!-- minimal columned building front, right of the form -->
+      <g class="art-building">
+        <path class="art-roof" d="M150 66l34-16 34 16z"></path>
+        <path class="art-line" d="M156 74h56"></path>
+        <path class="art-line" d="M162 82v44M178 82v44M194 82v44M210 82v44"></path>
+        <path class="art-line" d="M154 134h60M148 144h72"></path>
+      </g>
+      <!-- one clean application-form card, front -->
+      <g class="art-form">
+        <rect class="art-sheet" x="64" y="40" width="92" height="120" rx="12"></rect>
+        <path class="art-line art-strong" d="M78 58h34"></path>
+        <path class="art-line" d="M78 68h24"></path>
+        <rect class="art-photo" x="120" y="52" width="22" height="28" rx="4"></rect>
+        <circle class="art-line" cx="131" cy="63" r="4.4"></circle>
+        <path class="art-line" d="M124 77c2.2-4 11.8-4 14 0"></path>
+        <circle class="art-check-ring" cx="82" cy="98" r="6"></circle>
+        <path class="art-check" d="M79.2 98.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 98h45"></path>
+        <circle class="art-check-ring" cx="82" cy="116" r="6"></circle>
+        <path class="art-check" d="M79.2 116.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 116h45"></path>
+        <circle class="art-check-ring" cx="82" cy="134" r="6"></circle>
+        <path class="art-check" d="M79.2 134.2l2 2 3.8-4.2"></path>
+        <path class="art-line" d="M95 134h34"></path>
+      </g>
+      <!-- approved seal: the single accent -->
+      <g class="art-seal">
+        <circle class="art-seal-outer" cx="154" cy="148" r="19"></circle>
+        <circle class="art-seal-inner" cx="154" cy="148" r="13.5"></circle>
+        <path class="art-check art-seal-check" d="M147.5 148.5l4.6 4.6 8.4-9.4"></path>
+      </g>
+      <!-- ground steps -->
+      <path class="art-ground" d="M52 168h176"></path>
+    </svg>
+    <div class="band-inner">
+      <div class="band-top">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect class="logo-tile" x="1" y="1" width="62" height="62" rx="14"></rect>
+        <ellipse class="logo-wing" cx="17" cy="27" rx="11" ry="6" transform="rotate(-28 17 27)"></ellipse>
+        <ellipse class="logo-wing" cx="47" cy="27" rx="11" ry="6" transform="rotate(28 47 27)"></ellipse>
+        <path class="logo-antenna" d="M27 16 22.5 8M37 16l4.5-8"></path>
+        <circle class="logo-dot" cx="21.8" cy="6.5" r="2.9"></circle>
+        <circle class="logo-dot" cx="42.2" cy="6.5" r="2.9"></circle>
+        <path class="logo-body" d="M28 51h8l-4 8z"></path>
+        <rect class="logo-body" x="21" y="14" width="22" height="38" rx="8"></rect>
+        <rect class="logo-detail" x="25" y="19" width="7" height="7" rx="1.6"></rect>
+        <circle class="logo-photo-head" cx="28.5" cy="21.7" r="1.45"></circle>
+        <path class="logo-photo-shoulders" d="M26.2 25.2c.7-1.5 3.9-1.5 4.6 0"></path>
+        <rect class="logo-detail" x="34.5" y="20" width="6" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="34.5" y="24.3" width="4.8" height="2.2" rx="1.1"></rect>
+        <rect class="logo-detail" x="25" y="30" width="14" height="2.4" rx="1.2"></rect>
+        <rect class="logo-detail" x="25" y="35" width="14" height="2.4" rx="1.2"></rect>
+        <path class="logo-tick" d="m26 43.5 4 4 8-9"></path>
+      </svg>
+        <div>
+          <h1>joBEE Fill</h1>
+          <p class="tagline">সরকারি চাকরির ফর্ম এক ক্লিকে · Govt job forms, filled in one click</p>
+        </div>
+      </div>
+      <div class="band-bottom" id="bandBottom">
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 76 76">
+            <circle class="ring-track" cx="38" cy="38" r="32"></circle>
+            <circle class="ring-value" id="ringValue" cx="38" cy="38" r="32"></circle>
+          </svg>
+          <div class="ring-centre">
+            <strong id="ringCount">–</strong>
+            <span id="ringPct">profile</span>
+          </div>
+        </div>
+        <div class="grow">
+          <p class="profile-note" id="profileNote">Profile saved · প্রোফাইল সেভ আছে</p>
+          <div class="chips" id="sectionChips"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="lock-card" id="lockCard" hidden>
+    <div class="lock-badge">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        <circle cx="12" cy="15.5" r="1.4"></circle>
+      </svg>
+    </div>
+    <h2>Profile locked · প্রোফাইল লক করা</h2>
+    <p class="muted small">তোমার তথ্য passphrase দিয়ে encrypted আছে। Fill করতে হলে আগে unlock করো।</p>
+    <div class="pass-row">
+      <input id="unlockPass" type="password" autocomplete="current-password"
+        placeholder="Passphrase · তোমার পাসওয়ার্ড" aria-label="Passphrase">
+      <p class="error-line" id="unlockError" role="alert"></p>
+      <button id="unlockBtn" class="btn-primary" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+          <path d="M8 11V8a4 4 0 0 1 7.8-1.3"></path>
+        </svg>
+        <span class="btn-text">Unlock<span class="btn-bn">আনলক করো</span></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="stack" id="actionStack">
+    <button id="fillBtn" class="btn-primary" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10"></path><polyline points="7 9 12 14 17 9"></polyline>
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+      </svg>
+      <span class="btn-text">Fill this form<span class="btn-bn">ফর্মটি পূরণ করো</span></span>
+    </button>
+
+    <button id="captureBtn" class="btn-secondary" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v5h8V3"></path><path d="M8 21v-7h8v7"></path>
+      </svg>
+      <span class="btn-text">Save from this form<span class="btn-bn">এই ফর্ম থেকে সেভ করো</span></span>
+    </button>
+
+    <div class="row">
+      <button id="editBtn" class="btn-quiet" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path>
+        </svg>
+        <span>Edit profile</span>
+      </button>
+      <button id="demoBtn" class="btn-quiet" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <path d="M8 8h8"></path><path d="M8 12h8"></path>
+          <polyline points="9 16.5 11 18.5 15 14.5"></polyline>
+        </svg>
+        <span>Demo form</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="confirm" id="confirmPanel" hidden>
+    <p id="confirmText"></p>
+    <span class="domain" id="confirmDomain"></span>
+    <p class="muted small" id="confirmHint"></p>
+    <div class="confirm-actions">
+      <button id="confirmYes" class="btn-primary" type="button">হ্যাঁ, ঠিক আছে</button>
+      <button id="confirmNo" class="btn-quiet" type="button">বাতিল · Cancel</button>
+    </div>
+  </section>
+
+  <div id="result" class="result" role="status" aria-live="polite"></div>
+
+  <div class="security-line" id="securityLine">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"></path>
+      <polyline points="9 12 11.2 14.2 15 10.4"></polyline>
+    </svg>
+    <p class="grow" id="securityText">Security দেখা হচ্ছে…</p>
+    <button id="securityBtn" class="btn-quiet" type="button" hidden></button>
+  </div>
+
+  <p class="foot">তোমার তথ্য শুধু এই ব্রাউজারেই থাকে · Your data stays in this browser only. Submit নিজে চেক করে করো।</p>
+
+  <script src="schema.js"></script>
+  <script src="vault.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
