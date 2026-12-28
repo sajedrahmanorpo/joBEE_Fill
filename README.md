@@ -8,6 +8,22 @@
 
 <p align="center">সরকারি চাকরির ফর্ম এক ক্লিকে পূরণ করো · তোমার তথ্য শুধু তোমার ব্রাউজারেই থাকে।</p>
 
+<p align="center">
+  বাংলা · English
+</p>
+
+<p align="center">
+  <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-20303c">
+  <img alt="privacy local only" src="https://img.shields.io/badge/privacy-local%20only-e4573d">
+</p>
+
+<p align="center">
+  <a href="https://github.com/sajedrahmanorpo/joBEE_Fill/releases">
+    <img alt="Download ZIP" src="https://img.shields.io/badge/Download%20ZIP-e4573d?style=for-the-badge">
+  </a>
+</p>
+
+
 ---
 
 প্রতিটা সরকারি চাকরির আবেদনে একই তথ্য বারবার লিখতে হয়: নাম, পিতা-মাতার নাম, NID, ঠিকানা, SSC/HSC-র বোর্ড, রোল, ফলাফল। joBEE Fill-এ একবার প্রোফাইল সেভ করে রাখলে, পরের প্রতিটা ফর্মে এক ক্লিকেই সেগুলো বসে যায়।
